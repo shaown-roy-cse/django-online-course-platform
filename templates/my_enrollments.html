@@ -1,0 +1,17 @@
+<h2>My Enrollments</h2>
+
+<ul>
+    {% for enrollment in enrollments %}
+        <li>
+            {{ enrollment.course.title }}
+            -
+            {{ enrollment.enrolled_on }}
+            -
+            Completed: {{ enrollment.completed }}
+        </li>
+    {% empty %}
+        <li>No enrollments found.</li>
+    {% endfor %}
+</ul>
+
+<a href="/">Home</a>

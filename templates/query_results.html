@@ -1,0 +1,41 @@
+<h2>Query Results</h2>
+
+
+<h3>Courses with Instructor</h3>
+
+{% for c in courses %}
+<p>
+{{ c.title }} - {{ c.instructor.name }}
+</p>
+{% endfor %}
+
+
+<h3>Course Rating & Enrollment</h3>
+
+{% for c in annotated_courses %}
+<p>
+{{ c.title }}
+Rating: {{ c.avg_rating }}
+Enrollments: {{ c.total_enrollments }}
+</p>
+{% endfor %}
+
+
+<h3>Top 5 Courses</h3>
+
+{% for c in top_courses %}
+<p>
+{{ c.title }} - {{ c.avg_rating }}
+</p>
+{% endfor %}
+
+
+<h3>Students enrolled more than 3 courses</h3>
+
+{% for s in students %}
+<p>
+{{ s.0 }} - {{ s.1 }}
+</p>
+{% empty %}
+<p>No student found</p>
+{% endfor %}
